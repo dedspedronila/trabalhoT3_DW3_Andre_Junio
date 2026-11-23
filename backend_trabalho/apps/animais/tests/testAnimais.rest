@@ -1,0 +1,54 @@
+# @name loginAutenticado
+POST http://localhost:40000/Login HTTP/1.1
+content-type: application/json
+
+{
+    "username": "qwe",
+    "password": "qwe"
+}
+
+###
+@accessToken = {{loginAutenticado.response.body.$.token}}
+@username = {{loginAutenticado.response.body.$.username}}
+
+# 1. Inserir novo animal (InsertAnimal)
+# @name insertAnimal
+POST http://localhost:40000/insertAnimal HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "nome": "Vaca Girolando Pintada 88",
+    "datanasc": "2023-04-18",
+    "removido": false
+}
+
+###
+# 2. Listar todos os animais ativos (GetAllAnimais)
+GET http://localhost:40000/getAllAnimais HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+# 3. Buscar animal por ID (GetAnimalByID)
+GET http://localhost:40000/getAnimalByID/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+# 4. Atualizar animal por ID (UpdateAnimal)
+PUT http://localhost:40000/updateAnimal/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "nome": "Touro Nelore Barão 01 - Campeão",
+    "datanasc": "2022-03-15",
+    "removido": false
+}
+
+###
+# 5. Exclusao logica do animal (DeleteAnimal)
+DELETE http://localhost:40000/deleteAnimal/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}

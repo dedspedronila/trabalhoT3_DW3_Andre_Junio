@@ -1,0 +1,54 @@
+# @name loginAutenticado
+POST http://localhost:40000/Login HTTP/1.1
+content-type: application/json
+
+{
+    "username": "qwe",
+    "password": "qwe"
+}
+
+###
+@accessToken = {{loginAutenticado.response.body.$.token}}
+@username = {{loginAutenticado.response.body.$.username}}
+
+# 1. Inserir novo pasto (InsertPasto)
+# @name insertPasto
+POST http://localhost:40000/insertPasto HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "descricao": "Pasto Leste - Tanzânia",
+    "areatotal": 18.25,
+    "removido": false
+}
+
+###
+# 2. Listar todos os pastos ativos (GetAllPastos)
+GET http://localhost:40000/getAllPastos HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+# 3. Buscar pasto por ID (GetPastoByID)
+GET http://localhost:40000/getPastoByID/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+# 4. Atualizar pasto por ID (UpdatePasto)
+PUT http://localhost:40000/updatePasto/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "descricao": "Pasto Norte - Mombaça Reformado",
+    "areatotal": 16.00,
+    "removido": false
+}
+
+###
+# 5. Exclusao logica do pasto (DeletePasto)
+DELETE http://localhost:40000/deletePasto/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}

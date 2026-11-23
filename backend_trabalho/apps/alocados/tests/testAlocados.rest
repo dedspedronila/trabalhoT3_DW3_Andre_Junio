@@ -1,0 +1,58 @@
+# @name loginAutenticado
+POST http://localhost:40000/Login HTTP/1.1
+content-type: application/json
+
+{
+    "username": "qwe",
+    "password": "qwe"
+}
+
+###
+@accessToken = {{loginAutenticado.response.body.$.token}}
+@username = {{loginAutenticado.response.body.$.username}}
+
+# 1. Inserir nova alocacao (InsertAlocado)
+# @name insertAlocado
+POST http://localhost:40000/insertAlocado HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "animalidifk": 4,
+    "piqueteidfk": 1,
+    "datainicio": "2026-03-15",
+    "datafinal": null,
+    "removido": false
+}
+
+###
+# 2. Listar todas as alocacoes ativas (GetAllAlocados)
+GET http://localhost:40000/getAllAlocados HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+# 3. Buscar alocacao por ID (GetAlocadoByID)
+GET http://localhost:40000/getAlocadoByID/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+# 4. Atualizar alocacao por ID (UpdateAlocado)
+PUT http://localhost:40000/updateAlocado/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "animalidifk": 1,
+    "piqueteidfk": 1,
+    "datainicio": "2026-03-01",
+    "datafinal": "2026-03-12",
+    "removido": false
+}
+
+###
+# 5. Exclusao logica da alocacao (DeleteAlocado)
+DELETE http://localhost:40000/deleteAlocado/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}

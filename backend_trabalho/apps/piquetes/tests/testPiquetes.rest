@@ -1,0 +1,58 @@
+# @name loginAutenticado
+POST http://localhost:40000/Login HTTP/1.1
+content-type: application/json
+
+{
+    "username": "qwe",
+    "password": "qwe"
+}
+
+###
+@accessToken = {{loginAutenticado.response.body.$.token}}
+@username = {{loginAutenticado.response.body.$.username}}
+
+# 1. Inserir novo piquete (InsertPiquete)
+# @name insertPiquete
+POST http://localhost:40000/insertPiquete HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "descricao": "Piquete N3",
+    "latitude": -20.4255000,
+    "longitude": -49.9738000,
+    "pastoidfk": 1,
+    "removido": false
+}
+
+###
+# 2. Listar todos os piquetes ativos (GetAllPiquetes)
+GET http://localhost:40000/getAllPiquetes HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+# 3. Buscar piquete por ID (GetPiqueteByID)
+GET http://localhost:40000/getPiqueteByID/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+# 4. Atualizar piquete por ID (UpdatePiquete)
+PUT http://localhost:40000/updatePiquete/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "descricao": "Piquete N1 - Reformado",
+    "latitude": -20.4231500,
+    "longitude": -49.9712300,
+    "pastoidfk": 1,
+    "removido": false
+}
+
+###
+# 5. Exclusao logica do piquete (DeletePiquete)
+DELETE http://localhost:40000/deletePiquete/1 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}

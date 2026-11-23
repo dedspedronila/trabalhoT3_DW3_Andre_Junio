@@ -1,0 +1,13 @@
+# Arquivos PDF da disciplina / enunciados
+apostDW3idx.pdf
+DW3_Trab03.pdf
+*.pdf
+
+# Dependências e ambientes
+node_modules/
+.env
+.env.local
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
