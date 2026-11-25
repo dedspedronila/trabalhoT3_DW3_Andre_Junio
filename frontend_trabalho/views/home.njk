@@ -1,0 +1,57 @@
+<!--views/home.njk -->
+
+{% extends "layout.njk" %}
+
+{% block content %}
+  <header class="page-header">
+    <p class="page-kicker fw-semibold mb-2">Módulo Agrícola ERP</p>
+    <h1 class="display-6 fw-bold mb-2">Painel de Pastejo Rotacionado</h1>
+    <p class="text-secondary mb-0">Use a navegação superior ou os cartões abaixo para gerenciar pastos, piquetes, animais e alocações.</p>
+  </header>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="agro-stat-card card border-0 shadow-sm h-100">
+        <div class="card-body p-4">
+          <p class="page-kicker fw-semibold mb-1">Áreas & Forragens</p>
+          <h3 class="h5 fw-bold mb-2">Pastos</h3>
+          <p class="text-secondary small mb-3">Gerencie a descrição e a área total em hectares dos pastos cadastrados na propriedade.</p>
+          <a class="btn btn-sm btn-outline-success" href="/pastos">Acessar Pastos</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="agro-stat-card card border-0 shadow-sm h-100">
+        <div class="card-body p-4">
+          <p class="page-kicker fw-semibold mb-1">Divisões & Coordenadas</p>
+          <h3 class="h5 fw-bold mb-2">Piquetes</h3>
+          <p class="text-secondary small mb-3">Cadastre piquetes vinculados aos pastos com suas respectivas coordenadas de latitude e longitude.</p>
+          <a class="btn btn-sm btn-outline-success" href="/piquetes">Acessar Piquetes</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="agro-stat-card card border-0 shadow-sm h-100">
+        <div class="card-body p-4">
+          <p class="page-kicker fw-semibold mb-1">Rebanho & Controle</p>
+          <h3 class="h5 fw-bold mb-2">Animais</h3>
+          <p class="text-secondary small mb-3">Consulte e mantenha o registro dos animais ativos, incluindo identificação e data de nascimento.</p>
+          <a class="btn btn-sm btn-outline-success" href="/animais">Acessar Animais</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="agro-stat-card card border-0 shadow-sm h-100">
+        <div class="card-body p-4">
+          <p class="page-kicker fw-semibold mb-1">Rotação de Pastejo</p>
+          <h3 class="h5 fw-bold mb-2">Alocados</h3>
+          <p class="text-secondary small mb-3">Controle o histórico e as alocações atuais de animais em cada piquete com datas de início e fim.</p>
+          <a class="btn btn-sm btn-outline-success" href="/alocados">Acessar Alocados</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/frontend.js"></script>
+  <script src="/apps/home/vwHome.js"></script>
+{% endblock %}
